@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-011848-95E8-zheng-liu-2024-logical-z-support-refutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every $n$-qubit stabilizer group $S$ encoding $k\\ge 1$ logical qubits, can one choose logical Pauli $Z$ operators $\\bar Z_1,\\ldots,\\bar Z_k$ for the encoded qubits, with $S$ fixed, such that\n$$\n\\forall j\\in\\{1,\\ldots,k\\}\\ \\forall s\\in S\\ \\exists i\\in\\{1,\\ldots,n\\}\n\\quad (s\\bar Z_j)_i=Z?\n$$\nHere $(s\\bar Z_j)_i$ denotes the single-qubit Pauli factor in position $i$ of the product.",
+          "title": "Zheng–Liu conjecture on Pauli Z support in logical Z stabilizer cosets",
+          "value": "Each required $Z$ factor gives a factor of $z$ in the corresponding contribution to the decoded $z$ numerator. Proposition 3 uses this sufficient condition to keep the distillation dynamics on $z=0$ when the input starts there."
+        },
+        "zh": {
+          "statement": "设 $S$ 是任意一个在 $n$ 个物理量子比特上编码 $k\\ge 1$ 个逻辑量子比特的稳定子群。能否在固定 $S$ 的情况下，为这些逻辑量子比特选取逻辑泡利 $Z$ 算符 $\\bar Z_1,\\ldots,\\bar Z_k$，使得\n$$\n\\forall j\\in\\{1,\\ldots,k\\}\\ \\forall s\\in S\\ \\exists i\\in\\{1,\\ldots,n\\}\n\\quad (s\\bar Z_j)_i=Z?\n$$\n这里 $(s\\bar Z_j)_i$ 表示乘积在第 $i$ 个位置上的单量子比特泡利因子。",
+          "title": "Zheng–Liu 关于逻辑 Z 的稳定子陪集中泡利 Z 因子的猜想",
+          "value": "每个所要求的 $Z$ 因子都会在解码所得 $z$ 坐标分子的对应项中贡献一个 $z$ 因子。命题 3 据此给出充分条件，使从 $z=0$ 出发的蒸馏动力学保持在该平面内。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Yunzhe Zheng",
+          "Dong E. Liu"
+        ],
+        "locator": "arXiv:2412.04402v2, §3, printed and PDF p. 7, Proposition 3 and the unnumbered conjecture in the paragraph immediately after Eq. (23), ending “without modifying the stabilizer groups.” See §2, Eq. (6), for the logical operators and §3, Eqs. (13)–(14), for Pauli factors.",
+        "path": "README.md",
+        "prior_credit": "Zheng and Liu establish the sufficient condition in Proposition 3 and conjecture that a suitable choice of logical Z always gives it for a fixed stabilizer. The TrureTuring result refutes the single-word consequence using a code encoding one logical qubit. Any family as in the conjecture would contain a word satisfying that consequence.",
+        "revision": "eab7103d08d1b336856ecb93457f6c3c52545945",
+        "sha256": "59709b49757bd0eaaa945b9101d3ff1bdaf5c345e20c9645e7a441b2f908bf1e"
+      },
+      "state": "preparing",
+      "target_digest": "44b4d33a958e0a5b69c5270f8a770ba419dffa68e959fb95941313cddb0aeba6"
+    }
+  }
 }
