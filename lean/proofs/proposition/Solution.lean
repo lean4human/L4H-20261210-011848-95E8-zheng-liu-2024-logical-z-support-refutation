@@ -110,7 +110,7 @@ theorem wishpool_disproof : ¬ wishpool_target_prop := by
         (encode_fold localGenerators b (List.finRange r)).symm
       rw [hb] at hproduct
       simp only [localGenerators, encode_decode_word] at hproduct
-      simpa only [encodeWord, encodePauli] using hproduct
+      simpa only [encodeWord, encodePauli] using! hproduct
   obtain ⟨z, hz, hsupport⟩ := h n r localGenerators localCode
   let j : Fin (n - r) := ⟨0, Nat.sub_pos_of_lt hcode.2.2⟩
   let L := z j
