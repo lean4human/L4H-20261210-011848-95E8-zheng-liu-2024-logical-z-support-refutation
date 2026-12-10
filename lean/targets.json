@@ -24,6 +24,30 @@
           "value": "每个所要求的 $Z$ 因子都会在解码所得 $z$ 坐标分子的对应项中贡献一个 $z$ 因子。命题 3 据此给出充分条件，使从 $z=0$ 出发的蒸馏动力学保持在该平面内。"
         }
       },
+      "review": {
+        "boundary_cases": "The rank-zero code has the identity stabilizer. When k = 1 both logical families contain one member and that pair anticommutes. Codes with k = 0 fall outside the question about encoded logical operators.",
+        "correspondence": {
+          "conclusion": "For each logical index and each stabilizer element, the corresponding product word has at least one physical factor equal to Z.",
+          "correspondence": "The Lean proposition chooses z after the code is fixed. It uses Fin (n − r) for the full family, the subset-product membership predicate for s, and Fin n for the position chosen after j and s.",
+          "definitions": "Definition 1 and Eqs. (3), (6), (13) and (14) locate the code rank, subset products, logical Pauli operators and physical labels. The target uses their phase classes and tensor commutation signs.",
+          "hypotheses": "The fixed code has r independent commuting generators on n physical qubits and k = n − r ≥ 1. A full Z family lies in the centralizer and has compatible X partners.",
+          "reviewer": "site-review-7TEUVT2AXX91bLXcfxjHQm7_RDN05fkB6gDl1tz42YE",
+          "scope": "The source conjecture concerns a fixed stabilizer group and physical Pauli frame. Proposition 3 gives a sufficient condition for invariance of the plane. Its applicability follows from the stated literal-letter support condition.",
+          "source_statement": "Page 7 of arXiv:2412.04402v2 states the support condition in Proposition 3 and conjectures its general attainability in the paragraph after Eq. (23)."
+        },
+        "dependencies": "Target.lean imports Mathlib. The target uses a finite sum, a finite fold, and the stated Pauli data. The separate Solution.lean imports the fixed TrureTuring result for the one-word consequence.",
+        "domains": "Lengths and ranks are natural numbers with r < n. Generator words and logical words are Fin n functions into I, X, Y and Z, and the stabilizer is the image of all Bool masks.",
+        "evidence": {
+          "audit_sha256": "5b9061f38a1168129d7a224f0473c4db839c59ebc53a921f4aea042d120de4b5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a45ba02190b59b589d489c5994d0d6f24b6d3ac5fca19ab8d3e09481e4bf9814"
+        },
+        "nonvacuity": "The empty subset supplies an identity stabilizer element in all codes, and positive logical dimension supplies a logical index. An empty stabilizer generating list gives valid examples for positive n.",
+        "preparer": "site-publication-eab7103d08d1b336856ecb93457f6c3c52545945",
+        "reviewer": "site-review-7TEUVT2AXX91bLXcfxjHQm7_RDN05fkB6gDl1tz42YE",
+        "source_sha256": "59709b49757bd0eaaa945b9101d3ff1bdaf5c345e20c9645e7a441b2f908bf1e",
+        "target_digest": "44b4d33a958e0a5b69c5270f8a770ba419dffa68e959fb95941313cddb0aeba6"
+      },
       "source": {
         "authors": [
           "Yunzhe Zheng",
@@ -35,7 +59,7 @@
         "revision": "eab7103d08d1b336856ecb93457f6c3c52545945",
         "sha256": "59709b49757bd0eaaa945b9101d3ff1bdaf5c345e20c9645e7a441b2f908bf1e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "44b4d33a958e0a5b69c5270f8a770ba419dffa68e959fb95941313cddb0aeba6"
     }
   }

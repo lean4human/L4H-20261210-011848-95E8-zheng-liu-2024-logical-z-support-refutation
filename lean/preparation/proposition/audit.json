@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Rank zero gives a trivial stabilizer. Rank n is outside the stated positive logical dimension and contributes no empty-family case.",
+      "clause": "fixed-code-full-family",
+      "conclusion": "The existential family is inside the quantification over codes and outside the conditions on its members and their translates.",
+      "definitions": "Physical indices inhabit Fin n and logical indices inhabit Fin (n - r). The latter set has the paper’s k elements.",
+      "dependencies": "Definition 1 and Eq. (3) supply n and k. Proposition 3 ranges over all k logical operators, and the conjecture fixes the stabilizer.",
+      "hypotheses": "The code predicate fixes g and requires r < n, corresponding to a stabilizer reduction with at least one encoded qubit.",
+      "nonvacuity": "With n positive, the rank-zero code satisfies the code predicate, and r < n always provides an actual logical index.",
+      "quantifiers": "For every length n, rank r and valid generating family g, the target chooses one whole logical Z family for that g.",
+      "scope_and_credit": "Zheng and Liu state the fixed-group conjecture after Eq. (23). The complete family encodes their choice of logical Pauli operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The I letter acts as the identity. Equal nonidentity letters multiply to I, and the product of distinct nonidentity letters is the third.",
+      "clause": "phase-free-words",
+      "conclusion": "Coordinatewise multiplication returns the same Pauli label as the operator product at each site after taking its scalar phase class.",
+      "definitions": "Word n is a function from Fin n to four Pauli letters. The table is the Pauli group law modulo scalar phase.",
+      "dependencies": "Equations (13) and (14) separate the scalar sign from the I, X, Y, Z factors that determine the powers of the Bloch coordinates.",
+      "hypotheses": "The tensor factors refer to the fixed physical Pauli axes throughout the manuscript. Scalar phase belongs to the whole operator.",
+      "nonvacuity": "The all-I word and every individual Pauli support pattern exist in this type at any allowed physical length.",
+      "quantifiers": "A Pauli letter is chosen independently at every physical coordinate of a finite word, and the multiplication table covers every ordered letter pair.",
+      "scope_and_credit": "This representation captures the support condition from Zheng and Liu and keeps the physical Pauli axes of the specified code fixed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There are zero anticommuting sites when either word is all I or the two words coincide. The resulting parity is even.",
+      "clause": "word-commutation",
+      "conclusion": "Even parity gives commuting words and odd parity gives anticommuting words, including for arbitrary overall scalar phases.",
+      "definitions": "At a single site I commutes with every letter, equal letters commute, and distinct nonidentity letters anticommute.",
+      "dependencies": "The Pauli factors of Eq. (13) and the logical Pauli action in Eq. (6) justify the commutation rule used to represent their operators.",
+      "hypotheses": "The words consist of tensor-product Pauli factors, so moving one word past another contributes one minus sign at each anticommuting site.",
+      "nonvacuity": "Single-letter X and Z give an odd count on one site, whereas two such pairs give an even count on two sites.",
+      "quantifiers": "The parity test sums an indicator over every physical site of two words of the same length.",
+      "scope_and_credit": "This is the standard tensor Pauli commutation test for the paper’s stabilizer and logical operators.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Rank zero permits the empty generating family and its unique empty subset. Positive rank rules out identity generators and repeated generators.",
+      "clause": "independent-generators",
+      "conclusion": "The displayed conjunction encodes pairwise commutation, trivial kernel of the subset product, and positive encoded dimension.",
+      "definitions": "The generating family has r entries. A mask picks a generator exactly when the entry is true, and the identity word is constant I.",
+      "dependencies": "Definition 1 gives n − k generators. Equation (3) expands the projector into 2^(n−k) stabilizer elements and accounts for all subset products.",
+      "hypotheses": "A valid group of rank n − k contains 2^r elements. With r generators and at most 2^r subset products, the encoding dimension enforces independence.",
+      "nonvacuity": "Commuting independent Pauli labels lift to commuting Hermitian involutions. Independence prevents a nonempty product from being scalar, giving a genuine stabilizer group.",
+      "quantifiers": "The commuting requirement covers every pair of generator indices, and independence covers every Bool mask of their subsets.",
+      "scope_and_credit": "The predicate formalizes the paper’s stabilizer code hypotheses and includes the positive encoded dimension appearing in the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty product is the identity, so membership includes it for any g. At rank zero it is the only group element.",
+      "clause": "stabilizer-membership",
+      "conclusion": "Quantification over members of S in the conjecture is expressed by universal quantification over words guarded by InStabilizer g.",
+      "definitions": "subsetProduct folds pointwise Pauli multiplication from the all-I word, and InStabilizer is membership in the resulting collection.",
+      "dependencies": "The projector expansion in Eq. (3) enumerates exactly these stabilizer elements, and Proposition 3 requires every element.",
+      "hypotheses": "The given g is fixed and its members commute and square to identity. Multiplication of subset products stays among subset products.",
+      "nonvacuity": "For an independent generating family the subset products are distinct, since any repeated product would yield an identity product on the symmetric difference.",
+      "quantifiers": "Every mask over Fin r is eligible to give a stabilizer element, and membership asks for at least one mask yielding the word.",
+      "scope_and_credit": "The product encoding represents the group in the Zheng–Liu conjecture using the generators of the same fixed code.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When k is one, the pairwise condition includes self-commutation and the unique Z must still be outside the stabilizer.",
+      "clause": "logical-z-members",
+      "conclusion": "Commutation with the generating list is equivalent to commutation with the entire group. The pairwise logical Z conditions match the frozen assumptions.",
+      "definitions": "A nontrivial logical Pauli word acts on the code via the centralizer modulo stabilizer words. The Z family carries the indices of the encoded qubits.",
+      "dependencies": "Definition 1 and Eq. (6) identify the logical operators used by the decoder. Proposition 3 uses the Z coordinate of every encoded qubit.",
+      "hypotheses": "A word commuting with the stabilizer preserves the codespace. In the phase quotient a stabilizer word represents the identity logical action.",
+      "nonvacuity": "The commuting Z family is paired with X witnesses in the next clause, which ensure independent logical actions even when more than one qubit is encoded.",
+      "quantifiers": "Every member is tested against all generators and for exclusion from the stabilizer, and every pair of Z family indices is tested for commutation.",
+      "scope_and_credit": "The standard encoded Pauli basis makes explicit the logical Z operators selected in the original conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For k = 1 there is one anticommuting pair. For different logical indices the cross-pair commutators vanish.",
+      "clause": "logical-x-partners",
+      "conclusion": "The equivalence Commutes (x i) (z j) ↔ i ≠ j gives exactly the required cross-pair signs. With k pairs in dimension 2k, this specifies a full basis.",
+      "definitions": "Logical X and Z words are elements of the Pauli centralizer, with paired indices defining the canonical symplectic pairing on its quotient by the stabilizer.",
+      "dependencies": "Definition 1 and Eq. (6) use X and Z on each encoded qubit. Equation (8) describes Clifford decoding and supplies the encoded Pauli basis interpretation.",
+      "hypotheses": "A decoding Pauli basis has commuting X words and commuting Z words. The X and Z from the same encoded qubit anticommute.",
+      "nonvacuity": "Pairing any putative nonempty product of Z classes with an X of a selected index gives odd commutation, so that product cannot be a stabilizer.",
+      "quantifiers": "There exists one partner X for each logical index. Each commutes with all generators and the commutation tests cover every ordered pair of logical indices.",
+      "scope_and_credit": "The partner requirement expresses the joint Pauli basis implicit in the paper’s logical operators and the frozen manuscript’s explicit assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For the identity stabilizer element the formula requires each chosen logical Z word itself to contain Z. A coordinate containing only I, X or Y cannot witness the condition.",
+      "clause": "literal-z-support",
+      "conclusion": "Every coset word contains a literal Z somewhere. Proposition 3 uses that condition to factor the output numerator by z, while the conjecture asks for universal attainability of the condition.",
+      "definitions": "The factor (s Zbar_j)_i is coordinate i of the phase-free product in the stipulated Pauli alphabet. Its required value is the constructor Z.",
+      "dependencies": "Equations (13)–(14), (19) and (23) tie the factor to a literal Z letter. Proposition 3 and the following conjecture give the nested quantifiers.",
+      "hypotheses": "The family satisfies the logical basis predicate for the already fixed code, and the support implication is tested on every word in its group.",
+      "nonvacuity": "The identity belongs to every stabilizer and r < n ensures the logical and physical index types are inhabited, so the requirement includes actual tests.",
+      "quantifiers": "For all logical j and every stabilizer word s, there exists a physical index i that can depend on both j and s.",
+      "scope_and_credit": "Zheng and Liu prove the sufficient condition and propose its universal feasibility. The fixed TrureTuring declaration refutes a consequence of that feasibility.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a45ba02190b59b589d489c5994d0d6f24b6d3ac5fca19ab8d3e09481e4bf9814",
+  "repository": "lean4human/L4H-20261210-011848-95E8-zheng-liu-2024-logical-z-support-refutation",
+  "reviewer_operation": "site-review-7TEUVT2AXX91bLXcfxjHQm7_RDN05fkB6gDl1tz42YE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README states the universal fixed-code quantifier, the choice of the full logical family, the phase-free word model, commutation and independent generation, stabilizer membership, logical Z conditions, and partner X conditions. Its display requires literal Z in a coordinate of every stabilizer translate of every chosen logical Z. These are all represented in the frozen Lean definitions and proposition. Proposition 3 establishes the sufficient-condition implication and the paragraph after Eq. (23) supplies the conjecture being registered.",
+  "source_digest": "59709b49757bd0eaaa945b9101d3ff1bdaf5c345e20c9645e7a441b2f908bf1e",
+  "target_id": "proposition"
+}
